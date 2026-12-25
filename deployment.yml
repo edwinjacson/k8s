@@ -16,3 +16,24 @@ spec:
       containers:
       - name: cont1
         image: httpd
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edwin-deployment2
+spec:
+  strategy:
+    type: Recreate
+  replicas: 5
+  selector:
+    matchLabels:
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        tier: frontend
+    spec:
+      containers:
+      - name: cont1
+        image: httpd
