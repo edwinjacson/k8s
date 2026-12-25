@@ -1,0 +1,18 @@
+# Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edwin-deployment
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        tier: frontend
+    spec:
+      containers:
+      - name: cont1
+        image: httpd
